@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDM4U — Exam Analysis & Practice Paper</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: #2a2a2a;
+    --accent: #f5c518;
+    --accent2: #e05c2d;
+    --accent3: #3ecf8e;
+    --text: #e8e8e8;
+    --muted: #888;
+    --red: #e05c2d;
+    --green: #3ecf8e;
+    --blue: #5b9cf6;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--accent);
+    padding: 40px 60px 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: 'MDM4U';
+    position: absolute;
+    right: -20px;
+    top: -10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(245,197,24,0.04);
+    pointer-events: none;
+    letter-spacing: -4px;
+  }
+  .header-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+  }
+  header h1 span { color: var(--accent); }
+  .header-sub {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 60px;
+    display: flex;
+    gap: 0;
+  }
+  nav a {
+    display: inline-block;
+    padding: 14px 20px;
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── LAYOUT ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 40px;
+  }
+
+  section { margin-bottom: 70px; }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── FREQUENCY CHART ── */
+  .freq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .freq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .freq-item::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+  .freq-item.hot::after { background: var(--accent2); }
+  .freq-item.warm::after { background: var(--accent); }
+  .freq-item.cool::after { background: var(--blue); }
+
+  .freq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .freq-topic {
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    flex: 1;
+    padding-right: 12px;
+  }
+  .freq-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .hot .freq-badge { background: rgba(224,92,45,0.2); color: var(--accent2); }
+  .warm .freq-badge { background: rgba(245,197,24,0.15); color: var(--accent); }
+  .cool .freq-badge { background: rgba(91,156,246,0.15); color: var(--blue); }
+
+  .freq-bar-bg {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .freq-bar {
+    height: 100%;
+    border-radius: 3px;
+  }
+  .hot .freq-bar { background: var(--accent2); }
+  .warm .freq-bar { background: var(--accent); }
+  .cool .freq-bar { background: var(--blue); }
+
+  .freq-desc {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── SURVIVAL GUIDE ── */
+  .survival-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .survival-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+  }
+  .survival-card h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .survival-card.must h3 { color: var(--accent2); }
+  .survival-card.should h3 { color: var(--accent); }
+  .survival-card.nice h3 { color: var(--blue); }
+
+  .survival-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .survival-card ul li {
+    font-size: 13px;
+    color: var(--text);
+    padding-left: 16px;
+    position: relative;
+  }
+  .survival-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  /* ── EXAM PAPER ── */
+  .exam-paper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .exam-header {
+    background: var(--surface2);
+    border-bottom: 2px solid var(--accent);
+    padding: 30px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: start;
+  }
+  .exam-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .exam-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.8;
+  }
+  .exam-totals {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+  .exam-totals strong { color: var(--accent); font-size: 18px; }
+
+  .exam-marks-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    margin: 20px 40px 0;
+    width: calc(100% - 80px);
+  }
+  .exam-marks-table th, .exam-marks-table td {
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    text-align: center;
+  }
+  .exam-marks-table th {
+    background: var(--border);
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .exam-marks-table td { color: var(--text); }
+  .exam-marks-wrap { padding: 20px 40px 0; }
+
+  .exam-part {
+    padding: 30px 40px;
+    border-top: 1px solid var(--border);
+  }
+  .part-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .part-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+  .part-label.b { background: var(--blue); }
+  .part-label.c { background: var(--accent2); }
+  .part-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .part-marks {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  /* ── QUESTIONS ── */
+  .question {
+    margin-bottom: 28px;
+    padding: 20px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 4px;
+    border-left: 3px solid var(--border);
+    position: relative;
+  }
+  .question.high { border-left-color: var(--accent2); }
+  .question.med { border-left-color: var(--accent); }
+  .question.low { border-left-color: var(--blue); }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .q-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .q-marks {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(245,197,24,0.1);
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .q-topic-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 1px 6px;
+    border-radius: 2px;
+    margin-left: 8px;
+  }
+  .question p {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .question ul.sub {
+    margin: 8px 0 0 20px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .question ul.sub li {
+    font-size: 13.5px;
+    color: var(--text);
+    position: relative;
+    padding-left: 20px;
+  }
+  .question ul.sub li::before {
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+  }
+  .question ul.sub li.a::before { content: 'a)'; }
+  .question ul.sub li.b::before { content: 'b)'; }
+  .question ul.sub li.c::before { content: 'c)'; }
+  .question ul.sub li.d::before { content: 'd)'; }
+  .question ul.sub li.e::before { content: 'e)'; }
+
+  .sub-marks {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    margin-left: 6px;
+    opacity: 0.8;
+  }
+
+  .workspace {
+    margin-top: 12px;
+    border: 1px dashed var(--border);
+    border-radius: 3px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .mc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .mc-item {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  .mc-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .mc-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .mc-opt {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 2px 6px;
+    background: var(--surface2);
+    border-radius: 2px;
+  }
+
+  /* ── TIPS BOX ── */
+  .tips-box {
+    background: rgba(245,197,24,0.05);
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .tips-box h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .tips-box p { font-size: 13px; color: var(--text); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* ── DATA TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  .data-table th {
+    background: var(--surface2);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 8px 12px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+
+  .answer-box {
+    margin-top: 10px;
+    border: 1px dashed var(--border);
+    border-radius: 3px;
+    min-height: 60px;
+    padding: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--border);
+    letter-spacing: 1px;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  /* ── FORMULA REFERENCE ── */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .formula-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+  .formula-card h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .formula-card p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Sunway College CIMP — 7-Year Analysis (2017–2025)</div>
+  <h1>MDM4U <span>Exam Intelligence</span> Report</h1>
+  <p class="header-sub">Pattern analysis across 7 final examination papers · Practice paper included</p>
+</header>
+
+<nav>
+  <a href="#analysis" class="active">Topic Analysis</a>
+  <a href="#survival">Survival Guide</a>
+  <a href="#paper">Practice Paper</a>
+</nav>
+
+<main>
+
+  <!-- ═══ SECTION 1: FREQUENCY ANALYSIS ═══ -->
+  <section id="analysis">
+    <div class="section-label">Section 01</div>
+    <div class="section-title">Topic Frequency — 7 Years of Finals</div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>🔥 Must Know — appears in 6–7/7 papers</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>⚠️ Very Likely — appears in 4–5/7 papers</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>📘 Possible — appears in 2–3/7 papers</div>
+    </div>
+
+    <div class="freq-grid">
+
+      <div class="freq-item hot">
+        <div class="freq-header">
+          <div class="freq-topic">🔥 Venn Diagrams + Set Probability</div>
+          <div class="freq-badge">7/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:100%"></div></div>
+        <div class="freq-desc">Every single paper has a Venn diagram question. Always involves finding unknown values, conditional probability, and union/intersection formulas. Usually 8–12 marks.</div>
+      </div>
+
+      <div class="freq-item hot">
+        <div class="freq-header">
+          <div class="freq-topic">🔥 Probability Distribution Tables</div>
+          <div class="freq-badge">7/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:100%"></div></div>
+        <div class="freq-desc">Constructing P(X) tables and computing E(X) = Σx·P(x). Appears in every paper. Linked to binomial or hypergeometric distributions.</div>
+      </div>
+
+      <div class="freq-item hot">
+        <div class="freq-header">
+          <div class="freq-topic">🔥 Tree Diagrams</div>
+          <div class="freq-badge">6/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:86%"></div></div>
+        <div class="freq-desc">Drawing full tree diagrams with ALL outcomes and probabilities on each branch. Usually combined with computing compound probability from the tree.</div>
+      </div>
+
+      <div class="freq-item hot">
+        <div class="freq-header">
+          <div class="freq-topic">🔥 Conditional Probability P(A|B)</div>
+          <div class="freq-badge">7/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:100%"></div></div>
+        <div class="freq-desc">Using P(A|B) = P(A∩B)/P(B) with two-way tables or Venn diagrams. Always tested — often paired with split-bar graph data.</div>
+      </div>
+
+      <div class="freq-item hot">
+        <div class="freq-header">
+          <div class="freq-topic">🔥 Binomial Distribution</div>
+          <div class="freq-badge">6/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:86%"></div></div>
+        <div class="freq-desc">P(X=k) = C(n,k)·p^k·q^(n-k). Computing "at least X" probabilities using complement. Checking conditions for binomial applicability.</div>
+      </div>
+
+      <div class="freq-item hot">
+        <div class="freq-header">
+          <div class="freq-topic">🔥 Regression Analysis (Linear + Quadratic)</div>
+          <div class="freq-badge">6/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:86%"></div></div>
+        <div class="freq-desc">Finding regression equations (GC), interpreting r and r², comparing two regressions, identifying which fits better, making predictions.</div>
+      </div>
+
+      <div class="freq-item hot">
+        <div class="freq-header">
+          <div class="freq-topic">🔥 Split-Bar Graphs</div>
+          <div class="freq-badge">6/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:86%"></div></div>
+        <div class="freq-desc">Drawing a complete split-bar graph from a two-category table. Must include titles, axis labels, legend. Then draw conclusions from the graph.</div>
+      </div>
+
+      <div class="freq-item warm">
+        <div class="freq-header">
+          <div class="freq-topic">⚠️ Box-and-Whisker Plots</div>
+          <div class="freq-badge">5/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:71%"></div></div>
+        <div class="freq-desc">Drawing box plots with all 5 key values (Min, Q1, Median, Q3, Max). Sometimes reading values from given plot, sometimes drawing from raw data.</div>
+      </div>
+
+      <div class="freq-item warm">
+        <div class="freq-header">
+          <div class="freq-topic">⚠️ Measures of Central Tendency</div>
+          <div class="freq-badge">5/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:71%"></div></div>
+        <div class="freq-desc">Mean, median, mode — from raw data, stem-and-leaf plots, or grouped frequency tables. Grouped data uses class midpoints for mean.</div>
+      </div>
+
+      <div class="freq-item warm">
+        <div class="freq-header">
+          <div class="freq-topic">⚠️ Standard Deviation &amp; Consistency</div>
+          <div class="freq-badge">5/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:71%"></div></div>
+        <div class="freq-desc">Using σ or Sx to compare consistency of two datasets. "Which player/group is more consistent?" is a recurring exam question type.</div>
+      </div>
+
+      <div class="freq-item warm">
+        <div class="freq-header">
+          <div class="freq-topic">⚠️ Hypergeometric Distribution</div>
+          <div class="freq-badge">4/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:57%"></div></div>
+        <div class="freq-desc">When sampling without replacement from a finite population (e.g., drawing cards, picking M&Ms). Full probability distribution table required.</div>
+      </div>
+
+      <div class="freq-item warm">
+        <div class="freq-header">
+          <div class="freq-topic">⚠️ Expected Value E(X)</div>
+          <div class="freq-badge">7/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:100%"></div></div>
+        <div class="freq-desc">Computing E(X) = Σx·P(x) from a probability distribution table. Also E(X) = np for binomial. Appears every year without exception.</div>
+      </div>
+
+      <div class="freq-item warm">
+        <div class="freq-header">
+          <div class="freq-topic">⚠️ Stem-and-Leaf Plots</div>
+          <div class="freq-badge">4/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:57%"></div></div>
+        <div class="freq-desc">Creating or reading stem-and-leaf plots. Identifying median, quartiles, and skewness from the plot shape.</div>
+      </div>
+
+      <div class="freq-item cool">
+        <div class="freq-header">
+          <div class="freq-topic">📘 Weighted Mean</div>
+          <div class="freq-badge">3/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:43%"></div></div>
+        <div class="freq-desc">Computing x̄ = Σ(xw)/Σw. Common context: calculating final marks from weighted categories, or finding an unknown class mean.</div>
+      </div>
+
+      <div class="freq-item cool">
+        <div class="freq-header">
+          <div class="freq-topic">📘 Histograms + Grouped Data</div>
+          <div class="freq-badge">3/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:43%"></div></div>
+        <div class="freq-desc">Calculating bin width, drawing a histogram, then finding mean/median/mode class from the grouped frequency table.</div>
+      </div>
+
+      <div class="freq-item cool">
+        <div class="freq-header">
+          <div class="freq-topic">📘 Permutations &amp; Combinations</div>
+          <div class="freq-badge">3/7 Papers</div>
+        </div>
+        <div class="freq-bar-bg"><div class="freq-bar" style="width:43%"></div></div>
+        <div class="freq-desc">Counting arrangements with repeated elements (n!/a!b!c!) or selecting subsets C(n,r). Sometimes: "how many 6-digit numbers less than X?"</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 2: SURVIVAL GUIDE ═══ -->
+  <section id="survival">
+    <div class="section-label">Section 02</div>
+    <div class="section-title">What You MUST Know to Pass</div>
+
+    <div class="tips-box">
+      <h4>⚡ The Golden Rule</h4>
+      <p>Master these 5 things and you can secure 60–70% of marks even with minimal preparation: <strong>Venn diagrams, Probability distribution tables, Tree diagrams, Binomial P(X=k), and E(X) calculations.</strong> They appear in every paper.</p>
+    </div>
+
+    <div class="survival-grid">
+      <div class="survival-card must">
+        <h3>🔥 Must Learn (Appears Every Year)</h3>
+        <ul>
+          <li>P(A|B) = P(A∩B) / P(B) — Conditional probability formula</li>
+          <li>P(A∪B) = P(A)+P(B)–P(A∩B) — Union formula</li>
+          <li>Construct Venn diagram from word problem data</li>
+          <li>Find unknown values in Venn (use algebra)</li>
+          <li>Build full P(X) table from scratch</li>
+          <li>E(X) = Σx·P(x) and E(X) = np for binomial</li>
+          <li>P(X=k) = C(n,k)·p^k·q^(n-k)</li>
+          <li>"At least X" = 1 – P(fewer than X)</li>
+          <li>Draw tree diagram — ALL branches + probabilities</li>
+          <li>Linear regression equation (use GC)</li>
+          <li>Interpret r (correlation coefficient)</li>
+          <li>Draw split-bar graph with titles and legend</li>
+        </ul>
+      </div>
+      <div class="survival-card should">
+        <h3>⚠️ Should Know (Appears Most Years)</h3>
+        <ul>
+          <li>Five-number summary: Min, Q1, Median, Q3, Max</li>
+          <li>Box-and-whisker plot (draw and read)</li>
+          <li>Standard deviation σ — comparing consistency</li>
+          <li>Hypergeometric P(X=k) formula</li>
+          <li>Quadratic regression equation (GC)</li>
+          <li>Compare r² values to decide best model</li>
+          <li>Weighted mean x̄ = Σ(xw)/Σw</li>
+          <li>Grouped data: modal class, median class, mean</li>
+          <li>Stem-and-leaf plot: find median and quartiles</li>
+          <li>Check binomial conditions (yes/no for each trial)</li>
+          <li>Skewness: left vs right vs symmetric</li>
+        </ul>
+      </div>
+      <div class="survival-card nice">
+        <h3>📘 Good to Know (Appears Sometimes)</h3>
+        <ul>
+          <li>Permutations with repeated elements: n!/a!b!c!</li>
+          <li>Counting restricted arrangements</li>
+          <li>Median-median line vs linear regression</li>
+          <li>Outlier identification in data sets</li>
+          <li>Z-score interpretation</li>
+          <li>Cumulative frequency tables</li>
+          <li>Bin width = range / number of classes</li>
+          <li>IQR = Q3 – Q1</li>
+          <li>Normal distribution (68/95/99.7% rule)</li>
+          <li>Simulation/experimental design</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SECTION 3: PRACTICE PAPER ═══ -->
+  <section id="paper">
+    <div class="section-label">Section 03</div>
+    <div class="section-title">High-Probability Practice Exam</div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:24px;font-style:italic;">All questions are modelled from the most frequently recurring patterns across 7 years (2017–2025). Questions marked 🔥 have appeared in 6 or 7 papers.</p>
+
+    <div class="exam-paper">
+      <div class="exam-header">
+        <div>
+          <div class="exam-title">Mathematics of Data Management (MDM4U)</div>
+          <div class="exam-title" style="font-size:14px;color:var(--accent);margin-top:4px;">HIGH-PROBABILITY PRACTICE FINAL EXAMINATION</div>
+          <div class="exam-meta">
+            Time: 2 Hours &nbsp;|&nbsp; Calculator: TI-84 permitted<br>
+            Formula sheet provided &nbsp;|&nbsp; Show all working
+          </div>
+        </div>
+        <div class="exam-totals">
+          TOTAL MARKS<br>
+          <strong>86</strong><br>
+          marks
+        </div>
+      </div>
+
+      <div class="exam-marks-wrap">
+        <table class="exam-marks-table">
+          <tr>
+            <th>Part</th><th>Content</th><th>Marks</th><th>Time</th>
+          </tr>
+          <tr><td>A</td><td>Multiple Choice</td><td>15</td><td>20 mins</td></tr>
+          <tr><td>B</td><td>Short Answer</td><td>27</td><td>40 mins</td></tr>
+          <tr><td>C</td><td>Problem Solving</td><td>44</td><td>60 mins</td></tr>
+          <tr><td></td><td><strong>TOTAL</strong></td><td><strong>86</strong></td><td><strong>120 mins</strong></td></tr>
+        </table>
+      </div>
+
+      <!-- PART A -->
+      <div class="exam-part">
+        <div class="part-header">
+          <div class="part-label">PART A</div>
+          <div class="part-title">Multiple Choice &nbsp;<span style="font-size:14px;font-weight:400;color:var(--muted)">[15 marks — 1 mark each]</span></div>
+        </div>
+
+        <div class="mc-grid">
+          <div class="mc-item">
+            <div class="mc-num">Q1 🔥 Probability</div>
+            <p>Two events A and B are such that P(A) = 0.4, P(B) = 0.5, and P(A∩B) = 0.2. What is P(A∪B)?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) 0.9</div><div class="mc-opt">B) 0.7</div>
+              <div class="mc-opt">C) 0.6</div><div class="mc-opt">D) 0.1</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q2 🔥 Conditional Probability</div>
+            <p>If P(A∩B) = 0.12 and P(B) = 0.4, what is P(A|B)?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) 0.048</div><div class="mc-opt">B) 0.3</div>
+              <div class="mc-opt">C) 0.52</div><div class="mc-opt">D) 0.48</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q3 🔥 Binomial Distribution</div>
+            <p>In 8 trials with p = 0.3, what is P(X = 3)?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) 0.2541</div><div class="mc-opt">B) 0.1935</div>
+              <div class="mc-opt">C) 0.3087</div><div class="mc-opt">D) 0.0540</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q4 🔥 Expected Value</div>
+            <p>A spinner has sections: 10 (prob 0.25), 20 (prob 0.50), 30 (prob 0.25). What is E(X)?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) 15</div><div class="mc-opt">B) 20</div>
+              <div class="mc-opt">C) 22.5</div><div class="mc-opt">D) 25</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q5 ⚠️ Standard Deviation</div>
+            <p>Two datasets have the same mean. Dataset A has σ = 2.1, Dataset B has σ = 4.8. Which is more consistent?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) Dataset A</div><div class="mc-opt">B) Dataset B</div>
+              <div class="mc-opt">C) Both equal</div><div class="mc-opt">D) Cannot tell</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q6 🔥 Regression</div>
+            <p>A correlation coefficient of r = −0.92 indicates:</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) Weak positive</div><div class="mc-opt">B) Strong positive</div>
+              <div class="mc-opt">C) Strong negative</div><div class="mc-opt">D) No correlation</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q7 🔥 Distribution Type</div>
+            <p>You draw 4 candies from a bag without replacement, and track blue candies only. Which distribution applies?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) Binomial</div><div class="mc-opt">B) Normal</div>
+              <div class="mc-opt">C) Hypergeometric</div><div class="mc-opt">D) Uniform</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q8 ⚠️ Box Plot</div>
+            <p>A box-and-whisker plot shows Q1 = 30, Median = 45, Q3 = 60. What is the IQR?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) 15</div><div class="mc-opt">B) 30</div>
+              <div class="mc-opt">C) 45</div><div class="mc-opt">D) 75</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q9 🔥 Complement Rule</div>
+            <p>P(A) = 0.35. What is P(A')?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) 0.35</div><div class="mc-opt">B) 0.65</div>
+              <div class="mc-opt">C) 1.35</div><div class="mc-opt">D) 0.70</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q10 🔥 Binomial E(X)</div>
+            <p>In a binomial experiment with n = 20 and p = 0.4, what is E(X)?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) 4</div><div class="mc-opt">B) 8</div>
+              <div class="mc-opt">C) 12</div><div class="mc-opt">D) 0.4</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q11 ⚠️ Skewness</div>
+            <p>In a left-skewed distribution, which statement is TRUE?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) Mean > Median</div><div class="mc-opt">B) Mean < Median</div>
+              <div class="mc-opt">C) Mean = Median</div><div class="mc-opt">D) Median > Mode</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q12 📘 Permutations</div>
+            <p>How many ways can the letters in "DIVIDE" be arranged?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) 720</div><div class="mc-opt">B) 360</div>
+              <div class="mc-opt">C) 180</div><div class="mc-opt">D) 120</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q13 🔥 Mutually Exclusive</div>
+            <p>Which pair of events is NOT mutually exclusive?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) Roll a 3; Roll a 5</div><div class="mc-opt">B) Blue eyes; Left-handed</div>
+              <div class="mc-opt">C) Card is red; Card is black</div><div class="mc-opt">D) Born in KL; Born in Penang</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q14 ⚠️ Weighted Mean</div>
+            <p>A student scored 75 (weight 30%), 80 (weight 40%), 90 (weight 30%). What is the weighted mean?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) 81.5</div><div class="mc-opt">B) 81.0</div>
+              <div class="mc-opt">C) 80.0</div><div class="mc-opt">D) 82.5</div>
+            </div>
+          </div>
+          <div class="mc-item">
+            <div class="mc-num">Q15 🔥 Coefficient of Determination</div>
+            <p>If r = 0.87, what percentage of the variation in y is explained by x?</p>
+            <div class="mc-options">
+              <div class="mc-opt">A) 87%</div><div class="mc-opt">B) 75.69%</div>
+              <div class="mc-opt">C) 13%</div><div class="mc-opt">D) 93.3%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B -->
+      <div class="exam-part">
+        <div class="part-header">
+          <div class="part-label b">PART B</div>
+          <div class="part-title">Short Answer &nbsp;<span style="font-size:14px;font-weight:400;color:var(--muted)">[27 marks]</span></div>
+        </div>
+
+        <!-- Q16 -->
+        <div class="question high">
+          <div class="q-header">
+            <div><span class="q-num">Question 16</span><span class="q-topic-tag">🔥 Split-Bar Graph + Conditional Probability</span></div>
+            <div class="q-marks">[6 marks]</div>
+          </div>
+          <p>A survey on sport preferences was conducted among teenagers and adults. Results are shown below:</p>
+          <table class="data-table">
+            <tr><th>Sport</th><th>Teenagers</th><th>Adults</th></tr>
+            <tr><td>Football</td><td>18</td><td>10</td></tr>
+            <tr><td>Basketball</td><td>12</td><td>15</td></tr>
+            <tr><td>Badminton</td><td>6</td><td>20</td></tr>
+          </table>
+          <ul class="sub">
+            <li class="a">Draw a fully labelled split-bar graph to display the data above. Include title, axis labels, and legend. <span class="sub-marks">[3 marks]</span></li>
+            <li class="b">Based on the graph, write TWO conclusions about how age affects sport preference. <span class="sub-marks">[2 marks]</span></li>
+            <li class="c">Let event A = Adult, event B = prefers Basketball. Find P(A|B) using the appropriate formula. <span class="sub-marks">[1 mark]</span></li>
+          </ul>
+          <div class="answer-box">WORKING SPACE</div>
+        </div>
+
+        <!-- Q17 -->
+        <div class="question high">
+          <div class="q-header">
+            <div><span class="q-num">Question 17</span><span class="q-topic-tag">🔥 Consistency + Standard Deviation</span></div>
+            <div class="q-marks">[4 marks]</div>
+          </div>
+          <p>Two athletes recorded the following distances (in metres) for javelin throws over 6 competitions:</p>
+          <table class="data-table">
+            <tr><th>Athlete</th><th>Throw 1</th><th>Throw 2</th><th>Throw 3</th><th>Throw 4</th><th>Throw 5</th><th>Throw 6</th></tr>
+            <tr><td>Amir</td><td>68</td><td>72</td><td>65</td><td>74</td><td>70</td><td>71</td></tr>
+            <tr><td>Rohan</td><td>55</td><td>80</td><td>62</td><td>78</td><td>69</td><td>76</td></tr>
+          </table>
+          <p style="margin-top:10px;">A national sports scholarship will be awarded to the more consistent thrower. Use an appropriate numerical measurement to determine who should receive the scholarship, and justify your answer. <span class="sub-marks">[4 marks]</span></p>
+          <div class="answer-box">WORKING SPACE</div>
+        </div>
+
+        <!-- Q18 -->
+        <div class="question high">
+          <div class="q-header">
+            <div><span class="q-num">Question 18</span><span class="q-topic-tag">🔥 Probability Distribution + Expected Value</span></div>
+            <div class="q-marks">[4 marks]</div>
+          </div>
+          <p>A spinner is divided into four sectors with the following central angles and point values:</p>
+          <table class="data-table">
+            <tr><th>Central Angle</th><th>Point Value</th></tr>
+            <tr><td>144°</td><td>5</td></tr>
+            <tr><td>108°</td><td>10</td></tr>
+            <tr><td>72°</td><td>20</td></tr>
+            <tr><td>36°</td><td>50</td></tr>
+          </table>
+          <ul class="sub">
+            <li class="a">Construct a complete Probability Distribution Table for the point value X. <span class="sub-marks">[2 marks]</span></li>
+            <li class="b">Calculate the expected total points for 50 spins. <span class="sub-marks">[2 marks]</span></li>
+          </ul>
+          <div class="answer-box">WORKING SPACE</div>
+        </div>
+
+        <!-- Q19 -->
+        <div class="question high">
+          <div class="q-header">
+            <div><span class="q-num">Question 19</span><span class="q-topic-tag">🔥 Binomial Probability</span></div>
+            <div class="q-marks">[4 marks]</div>
+          </div>
+          <p>Studies show that 35% of university students exercise at least 3 times per week. A random sample of 8 students is selected.</p>
+          <ul class="sub">
+            <li class="a">Calculate the probability that exactly 3 students exercise at least 3 times per week. <span class="sub-marks">[2 marks]</span></li>
+            <li class="b">Calculate the probability that <strong>more than 5</strong> students exercise at least 3 times per week. <span class="sub-marks">[2 marks]</span></li>
+          </ul>
+          <div class="answer-box">WORKING SPACE</div>
+        </div>
+
+        <!-- Q20 -->
+        <div class="question med">
+          <div class="q-header">
+            <div><span class="q-num">Question 20</span><span class="q-topic-tag">⚠️ Regression Analysis</span></div>
+            <div class="q-marks">[5 marks — GC]</div>
+          </div>
+          <p>The table shows hours of study per week and final exam scores for 7 students:</p>
+          <table class="data-table">
+            <tr><th>Hours of Study</th><td>3</td><td>5</td><td>8</td><td>10</td><td>12</td><td>15</td><td>18</td></tr>
+            <tr><th>Exam Score (%)</th><td>48</td><td>55</td><td>63</td><td>72</td><td>78</td><td>85</td><td>91</td></tr>
+          </table>
+          <ul class="sub">
+            <li class="a">State the linear regression equation (to 4 decimal places). <span class="sub-marks">[1 mark]</span></li>
+            <li class="b">State the correlation coefficient r and describe the correlation (strength and direction). <span class="sub-marks">[2 marks]</span></li>
+            <li class="c">State r² and explain what it means in context. <span class="sub-marks">[2 marks]</span></li>
+          </ul>
+          <div class="answer-box">WORKING SPACE</div>
+        </div>
+
+        <!-- Q21 -->
+        <div class="question high">
+          <div class="q-header">
+            <div><span class="q-num">Question 21</span><span class="q-topic-tag">🔥 Tree Diagram</span></div>
+            <div class="q-marks">[4 marks]</div>
+          </div>
+          <p>A bag contains 5 red and 3 blue marbles. A marble is drawn at random, then a second marble is drawn WITHOUT replacement.</p>
+          <ul class="sub">
+            <li class="a">Draw a complete tree diagram showing all possible outcomes. Include probabilities on every branch and all final outcomes with their probabilities. <span class="sub-marks">[3 marks]</span></li>
+            <li class="b">Find the probability of selecting exactly one red marble. <span class="sub-marks">[1 mark]</span></li>
+          </ul>
+          <div class="answer-box" style="height:160px">TREE DIAGRAM SPACE</div>
+        </div>
+      </div>
+
+      <!-- PART C -->
+      <div class="exam-part">
+        <div class="part-header">
+          <div class="part-label c">PART C</div>
+          <div class="part-title">Problem Solving &nbsp;<span style="font-size:14px;font-weight:400;color:var(--muted)">[44 marks — show full working]</span></div>
+        </div>
+
+        <!-- Q22 -->
+        <div class="question high">
+          <div class="q-header">
+            <div><span class="q-num">Question 22</span><span class="q-topic-tag">🔥 Venn Diagram + Probability</span></div>
+            <div class="q-marks">[13 marks]</div>
+          </div>
+          <p>A survey of 200 university students found their participation in three clubs: Drama (D), Sports (S), and Music (M).</p>
+          <table class="data-table">
+            <tr><th>Information</th><th>Number</th></tr>
+            <tr><td>Drama</td><td>85</td></tr>
+            <tr><td>Sports</td><td>90</td></tr>
+            <tr><td>Music</td><td>70</td></tr>
+            <tr><td>Drama and Sports</td><td>40</td></tr>
+            <tr><td>Drama and Music</td><td>30</td></tr>
+            <tr><td>Sports and Music</td><td>35</td></tr>
+            <tr><td>All three clubs</td><td>15</td></tr>
+            <tr><td>None of the clubs</td><td>?</td></tr>
+          </table>
+          <ul class="sub">
+            <li class="a">Construct a complete Venn Diagram representing the data above. Label all regions with their values. <span class="sub-marks">[4 marks]</span></li>
+            <li class="b">How many students did not join any of the three clubs? <span class="sub-marks">[2 marks]</span></li>
+            <li class="c">What is the probability of selecting a student who is in exactly two clubs? Show your working using set notation and appropriate formulas. <span class="sub-marks">[2 marks]</span></li>
+            <li class="d">What is the probability that a randomly selected student is in the Sports club, given that they are in exactly two clubs? Use the conditional probability formula. <span class="sub-marks">[3 marks]</span></li>
+            <li class="e">Find P(D ∪ M) using an appropriate formula. <span class="sub-marks">[2 marks]</span></li>
+          </ul>
+          <div class="answer-box" style="height:200px">VENN DIAGRAM + WORKING SPACE</div>
+        </div>
+
+        <!-- Q23 -->
+        <div class="question high">
+          <div class="q-header">
+            <div><span class="q-num">Question 23</span><span class="q-topic-tag">🔥 Probability Distribution (Hypergeometric)</span></div>
+            <div class="q-marks">[12 marks]</div>
+          </div>
+          <p>A quality control inspector randomly selects 4 items from a batch of 10 items. Unknown to the inspector, 4 of the 10 items are defective.</p>
+          <ul class="sub">
+            <li class="a">Explain why this does NOT follow a binomial distribution. Provide two specific reasons. <span class="sub-marks">[3 marks]</span></li>
+            <li class="b">Construct a complete Probability Distribution Table for X = the number of defective items selected. Show ALL calculations. <span class="sub-marks">[5 marks]</span></li>
+            <li class="c">What is the probability of selecting AT LEAST 2 defective items? <span class="sub-marks">[2 marks]</span></li>
+            <li class="d">What is the expected number of defective items the inspector will find? <span class="sub-marks">[2 marks]</span></li>
+          </ul>
+          <div class="answer-box" style="height:180px">WORKING SPACE</div>
+        </div>
+
+        <!-- Q24 -->
+        <div class="question med">
+          <div class="q-header">
+            <div><span class="q-num">Question 24</span><span class="q-topic-tag">⚠️ Statistics + Box Plot + Grouped Data</span></div>
+            <div class="q-marks">[11 marks]</div>
+          </div>
+          <p>The following data shows the monthly electricity bills (in RM) for 20 households in a neighbourhood:</p>
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);margin:8px 0;">45 &nbsp;52 &nbsp;58 &nbsp;63 &nbsp;67 &nbsp;71 &nbsp;74 &nbsp;76 &nbsp;80 &nbsp;83 &nbsp;87 &nbsp;90 &nbsp;92 &nbsp;95 &nbsp;98 &nbsp;102 &nbsp;108 &nbsp;115 &nbsp;124 &nbsp;145</p>
+          <ul class="sub">
+            <li class="a">Find the median, Q1, and Q3 for the data. <span class="sub-marks">[3 marks]</span></li>
+            <li class="b">Draw a fully labelled Box-and-Whisker Plot. Include all five key values. <span class="sub-marks">[3 marks]</span></li>
+            <li class="c">Calculate the mean for the data set. <span class="sub-marks">[2 marks]</span></li>
+            <li class="d">Which measure of central tendency best represents this data — mean or median? Justify your answer by referring to the shape of the distribution. <span class="sub-marks">[3 marks]</span></li>
+          </ul>
+          <div class="answer-box" style="height:140px">WORKING SPACE</div>
+        </div>
+
+        <!-- Q25 -->
+        <div class="question med">
+          <div class="q-header">
+            <div><span class="q-num">Question 25</span><span class="q-topic-tag">⚠️ Regression Comparison + Prediction — GC Required</span></div>
+            <div class="q-marks">[8 marks — GC]</div>
+          </div>
+          <p>A company tracked its monthly advertising spend (RM thousands) and monthly revenue (RM thousands):</p>
+          <table class="data-table">
+            <tr><th>Ad Spend</th><td>5</td><td>8</td><td>10</td><td>12</td><td>15</td><td>18</td><td>22</td></tr>
+            <tr><th>Revenue</th><td>42</td><td>58</td><td>70</td><td>88</td><td>105</td><td>132</td><td>178</td></tr>
+          </table>
+          <ul class="sub">
+            <li class="a">Find the linear regression equation (to 4 decimal places). <span class="sub-marks">[1 mark]</span></li>
+            <li class="b">Find the quadratic regression equation (to 4 decimal places). <span class="sub-marks">[1 mark]</span></li>
+            <li class="c">Compare r² values for both models. Which regression gives a better fit? Justify numerically. <span class="sub-marks">[3 marks]</span></li>
+            <li class="d">Using the better model, predict the revenue when ad spend is RM 25 000. <span class="sub-marks">[1 mark]</span></li>
+            <li class="e">Identify one extraneous variable that could affect this correlation. Explain its impact. <span class="sub-marks">[2 marks]</span></li>
+          </ul>
+          <div class="answer-box">WORKING SPACE</div>
+        </div>
+
+      </div><!-- end exam-part C -->
+
+      <div style="padding: 20px 40px; border-top: 1px solid var(--border); text-align:center;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--accent)">
+          ✦ &nbsp; END OF PRACTICE EXAMINATION &nbsp; ✦
+        </span>
+      </div>
+
+    </div><!-- end exam-paper -->
+
+    <!-- FORMULA QUICK REFERENCE -->
+    <div style="margin-top:40px;">
+      <div class="section-label">Bonus</div>
+      <div class="section-title">Formula Quick Reference Card</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <h4>🔥 Probability Formulas</h4>
+          <p>
+            P(A') = 1 – P(A)<br>
+            P(A∪B) = P(A)+P(B)–P(A∩B)<br>
+            P(A|B) = P(A∩B) / P(B)<br>
+            P(A∩B) = P(A) × P(B|A)
+          </p>
+        </div>
+        <div class="formula-card">
+          <h4>🔥 Distributions</h4>
+          <p>
+            Binomial: P(X=k) = C(n,k)·p^k·q^(n–k)<br>
+            E(X) = np &nbsp;(binomial)<br>
+            Hypergeometric: C(a,xi)·C(b,r–xi) / C(n,r)<br>
+            E(X) = Σx·P(x)
+          </p>
+        </div>
+        <div class="formula-card">
+          <h4>⚠️ Descriptive Statistics</h4>
+          <p>
+            Mean: x̄ = Σx/n<br>
+            Weighted mean: x̄ = Σxw / Σw<br>
+            σ = √[Σ(x–μ)²/N]<br>
+            IQR = Q3 – Q1
+          </p>
+        </div>
+        <div class="formula-card">
+          <h4>⚠️ Regression &amp; Counting</h4>
+          <p>
+            r = correlation coefficient (GC)<br>
+            r² = % variation explained<br>
+            Permutations with repeats: n!/a!b!c!<br>
+            Combinations: C(n,r) = n!/[(n–r)!r!]
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  MDM4U Practice Paper &nbsp;·&nbsp; Based on Sunway College CIMP Finals 2017–2025 &nbsp;·&nbsp; 7-Year Pattern Analysis
+</footer>
+
+</body>
+</html>
